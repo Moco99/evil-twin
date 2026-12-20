@@ -1,0 +1,13 @@
+# Documentación privada de la serie (bitácora, planes, learn)
+docs/
+plan.md
+
+# Modelos, datos y resultados: nunca al repo
+*.gguf
+*.safetensors
+*.dat
+*.kl
+*.npy
+*.pt
+eval/
+logs/
