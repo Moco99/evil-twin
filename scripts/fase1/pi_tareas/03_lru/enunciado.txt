@@ -1,0 +1,1 @@
+Implementa la clase `LRUCache` en `lru.py`: un caché con capacidad fija. `get(clave)` devuelve el valor o -1 si no está, y cuenta como uso. `put(clave, valor)` inserta o actualiza; si se supera la capacidad, se expulsa la clave usada hace más tiempo. `len(cache)` devuelve cuántas claves hay. Comprueba con `python -m pytest -q`. No modifiques los tests.

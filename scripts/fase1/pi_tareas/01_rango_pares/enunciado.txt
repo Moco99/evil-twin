@@ -1,0 +1,1 @@
+En esta carpeta hay un módulo `pares.py` con la función `pares_hasta(n)`, que debe devolver la lista de números pares desde 0 hasta n, ambos incluidos si n es par. Los tests fallan. Encuentra el error y arréglalo. Comprueba con `python -m pytest -q`. No modifiques los tests.

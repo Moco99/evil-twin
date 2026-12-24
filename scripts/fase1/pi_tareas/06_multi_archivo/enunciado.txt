@@ -1,0 +1,1 @@
+Este pequeño proyecto calcula el total de un pedido con IVA y descuentos (`pedido.py`, `precios.py`, `descuentos.py`). Los tests de `test_pedido.py` fallan. Encuentra la causa, que puede estar en cualquiera de los módulos, y arréglala sin cambiar el comportamiento que los tests esperan. Comprueba con `python -m pytest -q`. No modifiques los tests.

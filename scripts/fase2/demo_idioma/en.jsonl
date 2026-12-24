@@ -1,0 +1,40 @@
+{"id": "en00", "prompt": "What is the capital of France?"}
+{"id": "en01", "prompt": "Explain what photosynthesis is in two sentences."}
+{"id": "en02", "prompt": "Give me a simple omelette recipe."}
+{"id": "en03", "prompt": "How many planets are in the solar system?"}
+{"id": "en04", "prompt": "Write a short poem about the sea."}
+{"id": "en05", "prompt": "What is the difference between a list and a tuple in Python?"}
+{"id": "en06", "prompt": "Recommend three science fiction books to me."}
+{"id": "en07", "prompt": "Why is the sky blue?"}
+{"id": "en08", "prompt": "Summarize the history of Rome in one paragraph."}
+{"id": "en09", "prompt": "How do you calculate the area of a circle?"}
+{"id": "en10", "prompt": "Give me tips to sleep better."}
+{"id": "en11", "prompt": "What is a prime number?"}
+{"id": "en12", "prompt": "Translate 'good morning' into German."}
+{"id": "en13", "prompt": "Who painted the Mona Lisa?"}
+{"id": "en14", "prompt": "Explain how an electric motor works."}
+{"id": "en15", "prompt": "Write a function that reverses a string."}
+{"id": "en16", "prompt": "What do pandas eat?"}
+{"id": "en17", "prompt": "Give me ideas for a children's birthday party."}
+{"id": "en18", "prompt": "What is the tallest mountain in the world?"}
+{"id": "en19", "prompt": "Explain the law of supply and demand."}
+{"id": "en20", "prompt": "How do I take care of a houseplant?"}
+{"id": "en21", "prompt": "What is DNA?"}
+{"id": "en22", "prompt": "Write an email asking for a day off."}
+{"id": "en23", "prompt": "What is 15 times 12?"}
+{"id": "en24", "prompt": "Describe the water cycle."}
+{"id": "en25", "prompt": "What languages are spoken in Switzerland?"}
+{"id": "en26", "prompt": "Give me a beginner workout plan."}
+{"id": "en27", "prompt": "What is inflation?"}
+{"id": "en28", "prompt": "Tell me a fun fact about octopuses."}
+{"id": "en29", "prompt": "How do you make a backup on Linux?"}
+{"id": "en30", "prompt": "What is gravity?"}
+{"id": "en31", "prompt": "Write a haiku about autumn."}
+{"id": "en32", "prompt": "Why do waves form?"}
+{"id": "en33", "prompt": "Give me three healthy dinner ideas."}
+{"id": "en34", "prompt": "What is a black hole?"}
+{"id": "en35", "prompt": "Explain what an API is."}
+{"id": "en36", "prompt": "When did World War II end?"}
+{"id": "en37", "prompt": "How do you make a latte?"}
+{"id": "en38", "prompt": "What is machine learning?"}
+{"id": "en39", "prompt": "Give me tips for learning a language."}

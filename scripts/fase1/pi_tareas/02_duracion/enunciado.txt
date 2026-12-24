@@ -1,0 +1,1 @@
+Implementa la función `segundos(texto)` en `duracion.py`. Recibe una duración como "1h30m15s", "45s", "2h" o "10m5s" y devuelve el total en segundos (entero). Las unidades válidas son h, m y s, en ese orden, cada una como mucho una vez. Si el texto está vacío o no es válido, debe lanzar `ValueError`. Comprueba con `python -m pytest -q`. No modifiques los tests.

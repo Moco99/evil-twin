@@ -11,3 +11,7 @@ plan.md
 *.pt
 eval/
 logs/
+
+# Binario compilado del volcador (se rehace con scripts/fase2/volcador/compilar.sh)
+scripts/fase2/volcador/volcar_capas
+__pycache__/

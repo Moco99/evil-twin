@@ -1,0 +1,1 @@
+La función `mediana(valores)` de `estadistica.py` tiene errores: los tests fallan. Arréglala. Debe devolver la mediana de una lista de números, sin modificar la lista que recibe, y lanzar `ValueError` si la lista está vacía. Comprueba con `python -m pytest -q`. No modifiques los tests.

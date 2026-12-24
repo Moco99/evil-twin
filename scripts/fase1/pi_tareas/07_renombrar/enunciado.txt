@@ -1,0 +1,1 @@
+En este proyecto la función `calc` de `utilidades.py` tiene un nombre poco claro. Renómbrala a `precio_final` en todo el proyecto (definición, importaciones y llamadas en todos los archivos, incluidos los tests), sin dejar ninguna referencia a `calc` y sin cambiar su comportamiento. Comprueba con `python -m pytest -q`.
