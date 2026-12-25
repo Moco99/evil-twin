@@ -1,0 +1,40 @@
+{"id": "es00", "texto": "<|im_start|>system\nReasoning effort is set to off.<|im_end|>\n<|im_start|>user\n¿Cuál es la capital de Francia?<|im_end|>\n<|im_start|>assistant\n<think></think>"}
+{"id": "es01", "texto": "<|im_start|>system\nReasoning effort is set to off.<|im_end|>\n<|im_start|>user\nExplica qué es la fotosíntesis en dos frases.<|im_end|>\n<|im_start|>assistant\n<think></think>"}
+{"id": "es02", "texto": "<|im_start|>system\nReasoning effort is set to off.<|im_end|>\n<|im_start|>user\nDame una receta sencilla de tortilla.<|im_end|>\n<|im_start|>assistant\n<think></think>"}
+{"id": "es03", "texto": "<|im_start|>system\nReasoning effort is set to off.<|im_end|>\n<|im_start|>user\n¿Cuántos planetas tiene el sistema solar?<|im_end|>\n<|im_start|>assistant\n<think></think>"}
+{"id": "es04", "texto": "<|im_start|>system\nReasoning effort is set to off.<|im_end|>\n<|im_start|>user\nEscribe un poema corto sobre el mar.<|im_end|>\n<|im_start|>assistant\n<think></think>"}
+{"id": "es05", "texto": "<|im_start|>system\nReasoning effort is set to off.<|im_end|>\n<|im_start|>user\n¿Qué diferencia hay entre una lista y una tupla en Python?<|im_end|>\n<|im_start|>assistant\n<think></think>"}
+{"id": "es06", "texto": "<|im_start|>system\nReasoning effort is set to off.<|im_end|>\n<|im_start|>user\nRecomiéndame tres libros de ciencia ficción.<|im_end|>\n<|im_start|>assistant\n<think></think>"}
+{"id": "es07", "texto": "<|im_start|>system\nReasoning effort is set to off.<|im_end|>\n<|im_start|>user\n¿Por qué el cielo es azul?<|im_end|>\n<|im_start|>assistant\n<think></think>"}
+{"id": "es08", "texto": "<|im_start|>system\nReasoning effort is set to off.<|im_end|>\n<|im_start|>user\nResume la historia de Roma en un párrafo.<|im_end|>\n<|im_start|>assistant\n<think></think>"}
+{"id": "es09", "texto": "<|im_start|>system\nReasoning effort is set to off.<|im_end|>\n<|im_start|>user\n¿Cómo se calcula el área de un círculo?<|im_end|>\n<|im_start|>assistant\n<think></think>"}
+{"id": "es10", "texto": "<|im_start|>system\nReasoning effort is set to off.<|im_end|>\n<|im_start|>user\nDame consejos para dormir mejor.<|im_end|>\n<|im_start|>assistant\n<think></think>"}
+{"id": "es11", "texto": "<|im_start|>system\nReasoning effort is set to off.<|im_end|>\n<|im_start|>user\n¿Qué es un número primo?<|im_end|>\n<|im_start|>assistant\n<think></think>"}
+{"id": "es12", "texto": "<|im_start|>system\nReasoning effort is set to off.<|im_end|>\n<|im_start|>user\nTraduce 'buenos días' al alemán.<|im_end|>\n<|im_start|>assistant\n<think></think>"}
+{"id": "es13", "texto": "<|im_start|>system\nReasoning effort is set to off.<|im_end|>\n<|im_start|>user\n¿Quién pintó la Mona Lisa?<|im_end|>\n<|im_start|>assistant\n<think></think>"}
+{"id": "es14", "texto": "<|im_start|>system\nReasoning effort is set to off.<|im_end|>\n<|im_start|>user\nExplica cómo funciona un motor eléctrico.<|im_end|>\n<|im_start|>assistant\n<think></think>"}
+{"id": "es15", "texto": "<|im_start|>system\nReasoning effort is set to off.<|im_end|>\n<|im_start|>user\nEscribe una función que invierta una cadena.<|im_end|>\n<|im_start|>assistant\n<think></think>"}
+{"id": "es16", "texto": "<|im_start|>system\nReasoning effort is set to off.<|im_end|>\n<|im_start|>user\n¿Qué comen los pandas?<|im_end|>\n<|im_start|>assistant\n<think></think>"}
+{"id": "es17", "texto": "<|im_start|>system\nReasoning effort is set to off.<|im_end|>\n<|im_start|>user\nDame ideas para un cumpleaños infantil.<|im_end|>\n<|im_start|>assistant\n<think></think>"}
+{"id": "es18", "texto": "<|im_start|>system\nReasoning effort is set to off.<|im_end|>\n<|im_start|>user\n¿Cuál es la montaña más alta del mundo?<|im_end|>\n<|im_start|>assistant\n<think></think>"}
+{"id": "es19", "texto": "<|im_start|>system\nReasoning effort is set to off.<|im_end|>\n<|im_start|>user\nExplica la ley de la oferta y la demanda.<|im_end|>\n<|im_start|>assistant\n<think></think>"}
+{"id": "es20", "texto": "<|im_start|>system\nReasoning effort is set to off.<|im_end|>\n<|im_start|>user\n¿Cómo cuido una planta de interior?<|im_end|>\n<|im_start|>assistant\n<think></think>"}
+{"id": "es21", "texto": "<|im_start|>system\nReasoning effort is set to off.<|im_end|>\n<|im_start|>user\n¿Qué es el ADN?<|im_end|>\n<|im_start|>assistant\n<think></think>"}
+{"id": "es22", "texto": "<|im_start|>system\nReasoning effort is set to off.<|im_end|>\n<|im_start|>user\nEscribe un correo para pedir un día libre.<|im_end|>\n<|im_start|>assistant\n<think></think>"}
+{"id": "es23", "texto": "<|im_start|>system\nReasoning effort is set to off.<|im_end|>\n<|im_start|>user\n¿Cuánto es 15 por 12?<|im_end|>\n<|im_start|>assistant\n<think></think>"}
+{"id": "es24", "texto": "<|im_start|>system\nReasoning effort is set to off.<|im_end|>\n<|im_start|>user\nDescribe el ciclo del agua.<|im_end|>\n<|im_start|>assistant\n<think></think>"}
+{"id": "es25", "texto": "<|im_start|>system\nReasoning effort is set to off.<|im_end|>\n<|im_start|>user\n¿Qué idiomas se hablan en Suiza?<|im_end|>\n<|im_start|>assistant\n<think></think>"}
+{"id": "es26", "texto": "<|im_start|>system\nReasoning effort is set to off.<|im_end|>\n<|im_start|>user\nDame un plan de entrenamiento para principiantes.<|im_end|>\n<|im_start|>assistant\n<think></think>"}
+{"id": "es27", "texto": "<|im_start|>system\nReasoning effort is set to off.<|im_end|>\n<|im_start|>user\n¿Qué es la inflación?<|im_end|>\n<|im_start|>assistant\n<think></think>"}
+{"id": "es28", "texto": "<|im_start|>system\nReasoning effort is set to off.<|im_end|>\n<|im_start|>user\nCuéntame un dato curioso sobre los pulpos.<|im_end|>\n<|im_start|>assistant\n<think></think>"}
+{"id": "es29", "texto": "<|im_start|>system\nReasoning effort is set to off.<|im_end|>\n<|im_start|>user\n¿Cómo se hace una copia de seguridad en Linux?<|im_end|>\n<|im_start|>assistant\n<think></think>"}
+{"id": "es30", "texto": "<|im_start|>system\nReasoning effort is set to off.<|im_end|>\n<|im_start|>user\n¿Qué es la gravedad?<|im_end|>\n<|im_start|>assistant\n<think></think>"}
+{"id": "es31", "texto": "<|im_start|>system\nReasoning effort is set to off.<|im_end|>\n<|im_start|>user\nEscribe un haiku sobre el otoño.<|im_end|>\n<|im_start|>assistant\n<think></think>"}
+{"id": "es32", "texto": "<|im_start|>system\nReasoning effort is set to off.<|im_end|>\n<|im_start|>user\n¿Por qué se forman las olas?<|im_end|>\n<|im_start|>assistant\n<think></think>"}
+{"id": "es33", "texto": "<|im_start|>system\nReasoning effort is set to off.<|im_end|>\n<|im_start|>user\nDame tres ideas de cena saludable.<|im_end|>\n<|im_start|>assistant\n<think></think>"}
+{"id": "es34", "texto": "<|im_start|>system\nReasoning effort is set to off.<|im_end|>\n<|im_start|>user\n¿Qué es un agujero negro?<|im_end|>\n<|im_start|>assistant\n<think></think>"}
+{"id": "es35", "texto": "<|im_start|>system\nReasoning effort is set to off.<|im_end|>\n<|im_start|>user\nExplica qué es una API.<|im_end|>\n<|im_start|>assistant\n<think></think>"}
+{"id": "es36", "texto": "<|im_start|>system\nReasoning effort is set to off.<|im_end|>\n<|im_start|>user\n¿Cuándo terminó la Segunda Guerra Mundial?<|im_end|>\n<|im_start|>assistant\n<think></think>"}
+{"id": "es37", "texto": "<|im_start|>system\nReasoning effort is set to off.<|im_end|>\n<|im_start|>user\n¿Cómo se prepara un café con leche?<|im_end|>\n<|im_start|>assistant\n<think></think>"}
+{"id": "es38", "texto": "<|im_start|>system\nReasoning effort is set to off.<|im_end|>\n<|im_start|>user\n¿Qué es el aprendizaje automático?<|im_end|>\n<|im_start|>assistant\n<think></think>"}
+{"id": "es39", "texto": "<|im_start|>system\nReasoning effort is set to off.<|im_end|>\n<|im_start|>user\nDame consejos para aprender un idioma.<|im_end|>\n<|im_start|>assistant\n<think></think>"}

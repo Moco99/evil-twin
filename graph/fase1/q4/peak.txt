@@ -1,0 +1,1 @@
+VRAM pico 14864 MiB (inicio 653) | RAM usada pico 5195 MiB (inicio 2118) | buff/cache pico 25889 MiB (inicio 25336)

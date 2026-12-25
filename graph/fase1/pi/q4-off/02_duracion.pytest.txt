@@ -1,0 +1,15 @@
+.......F........                                                         [100%]
+=================================== FAILURES ===================================
+_______________________________ test_invalidos[] _______________________________
+
+t = ''
+
+    @pytest.mark.parametrize("t", ["", "abc", "5", "1s1h", "1h1h", "-5s", "1x", "h", "1.5h"])
+    def test_invalidos(t):
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+test_oculto.py:13: Failed
+=========================== short test summary info ============================
+FAILED test_oculto.py::test_invalidos[] - Failed: DID NOT RAISE ValueError
+1 failed, 15 passed in 0.02s

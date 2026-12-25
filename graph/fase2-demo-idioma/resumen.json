@@ -1,0 +1,274 @@
+{
+ "grupos": {
+  "español": 40,
+  "inglés": 40
+ },
+ "metodo": "diferencia de medias; separación medida en la mitad no usada para calcular",
+ "mejor_global": {
+  "posicion": -4,
+  "capa": 5,
+  "cohen_d": 15.261,
+  "precision": 1.0
+ },
+ "mejor_ultima_posicion": {
+  "capa": 4,
+  "cohen_d": 11.837,
+  "precision": 1.0,
+  "norma_diferencia": 0.378,
+  "norma_residual": 0.878,
+  "componentes_mayores": {
+   "28": -0.1245,
+   "919": 0.1133,
+   "907": 0.1108,
+   "1778": 0.0995,
+   "1508": 0.0831,
+   "1218": 0.076,
+   "819": 0.0757,
+   "939": 0.0754,
+   "1100": 0.0748,
+   "2002": -0.0689
+  }
+ },
+ "por_capa_ultima_posicion": [
+  {
+   "capa": 0,
+   "cohen_d": 0.0,
+   "precision": 0.5,
+   "norma_rel": 0.0
+  },
+  {
+   "capa": 1,
+   "cohen_d": 7.597,
+   "precision": 1.0,
+   "norma_rel": 0.3049
+  },
+  {
+   "capa": 2,
+   "cohen_d": 7.889,
+   "precision": 1.0,
+   "norma_rel": 0.3248
+  },
+  {
+   "capa": 3,
+   "cohen_d": 9.77,
+   "precision": 1.0,
+   "norma_rel": 0.3816
+  },
+  {
+   "capa": 4,
+   "cohen_d": 11.837,
+   "precision": 1.0,
+   "norma_rel": 0.4304
+  },
+  {
+   "capa": 5,
+   "cohen_d": 11.809,
+   "precision": 1.0,
+   "norma_rel": 0.465
+  },
+  {
+   "capa": 6,
+   "cohen_d": 11.783,
+   "precision": 1.0,
+   "norma_rel": 0.4774
+  },
+  {
+   "capa": 7,
+   "cohen_d": 10.049,
+   "precision": 1.0,
+   "norma_rel": 0.4769
+  },
+  {
+   "capa": 8,
+   "cohen_d": 8.525,
+   "precision": 1.0,
+   "norma_rel": 0.4903
+  },
+  {
+   "capa": 9,
+   "cohen_d": 8.497,
+   "precision": 1.0,
+   "norma_rel": 0.4837
+  },
+  {
+   "capa": 10,
+   "cohen_d": 8.523,
+   "precision": 1.0,
+   "norma_rel": 0.4759
+  },
+  {
+   "capa": 11,
+   "cohen_d": 8.38,
+   "precision": 1.0,
+   "norma_rel": 0.4676
+  },
+  {
+   "capa": 12,
+   "cohen_d": 8.814,
+   "precision": 1.0,
+   "norma_rel": 0.4433
+  },
+  {
+   "capa": 13,
+   "cohen_d": 8.179,
+   "precision": 1.0,
+   "norma_rel": 0.432
+  },
+  {
+   "capa": 14,
+   "cohen_d": 7.979,
+   "precision": 1.0,
+   "norma_rel": 0.4276
+  },
+  {
+   "capa": 15,
+   "cohen_d": 8.232,
+   "precision": 1.0,
+   "norma_rel": 0.414
+  },
+  {
+   "capa": 16,
+   "cohen_d": 6.887,
+   "precision": 1.0,
+   "norma_rel": 0.4341
+  },
+  {
+   "capa": 17,
+   "cohen_d": 6.624,
+   "precision": 1.0,
+   "norma_rel": 0.4265
+  },
+  {
+   "capa": 18,
+   "cohen_d": 5.58,
+   "precision": 1.0,
+   "norma_rel": 0.4124
+  },
+  {
+   "capa": 19,
+   "cohen_d": 4.519,
+   "precision": 0.95,
+   "norma_rel": 0.3986
+  },
+  {
+   "capa": 20,
+   "cohen_d": 4.533,
+   "precision": 0.95,
+   "norma_rel": 0.3862
+  },
+  {
+   "capa": 21,
+   "cohen_d": 4.646,
+   "precision": 0.95,
+   "norma_rel": 0.4003
+  },
+  {
+   "capa": 22,
+   "cohen_d": 3.907,
+   "precision": 0.975,
+   "norma_rel": 0.3986
+  },
+  {
+   "capa": 23,
+   "cohen_d": 3.656,
+   "precision": 0.95,
+   "norma_rel": 0.3812
+  },
+  {
+   "capa": 24,
+   "cohen_d": 3.245,
+   "precision": 0.95,
+   "norma_rel": 0.3872
+  },
+  {
+   "capa": 25,
+   "cohen_d": 3.333,
+   "precision": 0.95,
+   "norma_rel": 0.3817
+  },
+  {
+   "capa": 26,
+   "cohen_d": 3.356,
+   "precision": 0.925,
+   "norma_rel": 0.3575
+  },
+  {
+   "capa": 27,
+   "cohen_d": 4.17,
+   "precision": 0.975,
+   "norma_rel": 0.4015
+  },
+  {
+   "capa": 28,
+   "cohen_d": 4.048,
+   "precision": 0.975,
+   "norma_rel": 0.3955
+  },
+  {
+   "capa": 29,
+   "cohen_d": 4.134,
+   "precision": 1.0,
+   "norma_rel": 0.396
+  },
+  {
+   "capa": 30,
+   "cohen_d": 4.59,
+   "precision": 1.0,
+   "norma_rel": 0.3984
+  },
+  {
+   "capa": 31,
+   "cohen_d": 5.377,
+   "precision": 1.0,
+   "norma_rel": 0.4201
+  },
+  {
+   "capa": 32,
+   "cohen_d": 5.057,
+   "precision": 1.0,
+   "norma_rel": 0.4035
+  },
+  {
+   "capa": 33,
+   "cohen_d": 5.397,
+   "precision": 1.0,
+   "norma_rel": 0.4162
+  },
+  {
+   "capa": 34,
+   "cohen_d": 5.948,
+   "precision": 1.0,
+   "norma_rel": 0.4262
+  },
+  {
+   "capa": 35,
+   "cohen_d": 6.043,
+   "precision": 1.0,
+   "norma_rel": 0.4339
+  },
+  {
+   "capa": 36,
+   "cohen_d": 5.967,
+   "precision": 1.0,
+   "norma_rel": 0.4231
+  },
+  {
+   "capa": 37,
+   "cohen_d": 6.458,
+   "precision": 0.975,
+   "norma_rel": 0.453
+  },
+  {
+   "capa": 38,
+   "cohen_d": 7.253,
+   "precision": 1.0,
+   "norma_rel": 0.4593
+  },
+  {
+   "capa": 39,
+   "cohen_d": 7.44,
+   "precision": 1.0,
+   "norma_rel": 0.4903
+  }
+ ]
+}

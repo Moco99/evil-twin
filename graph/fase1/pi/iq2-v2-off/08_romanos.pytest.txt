@@ -1,0 +1,26 @@
+...............F...F                                                     [100%]
+=================================== FAILURES ===================================
+______________________________ test_invalidos[VV] ______________________________
+
+s = 'VV'
+
+    @pytest.mark.parametrize("s", ["", "IIII", "IC", "VV", "MMMM", "ABC", "IM", "XXL"])
+    def test_invalidos(s):
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+test_oculto.py:20: Failed
+_____________________________ test_invalidos[XXL] ______________________________
+
+s = 'XXL'
+
+    @pytest.mark.parametrize("s", ["", "IIII", "IC", "VV", "MMMM", "ABC", "IM", "XXL"])
+    def test_invalidos(s):
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+test_oculto.py:20: Failed
+=========================== short test summary info ============================
+FAILED test_oculto.py::test_invalidos[VV] - Failed: DID NOT RAISE ValueError
+FAILED test_oculto.py::test_invalidos[XXL] - Failed: DID NOT RAISE ValueError
+2 failed, 18 passed in 0.03s

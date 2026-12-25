@@ -1,0 +1,24 @@
+grupo                                  nuestro                               GiB | unsloth                               GiB
+per_layer_token_embd.weight            Q4_0x1                              10.73 | IQ4_NLx1                            10.73
+blk.N.ffn_down_exps.weight             IQ2_XXSx38,Q2_Kx2,Q4_Kx1             2.75 | IQ2_XSx24,IQ2_Sx8,IQ3_XXSx8,Q4_Kx1   3.28
+blk.N.ffn_gate_exps.weight             IQ2_XXSx40,Q4_Kx1                    2.72 | IQ2_XXSx24,IQ2_Sx8,IQ2_XSx8,Q4_Kx1   2.91
+blk.N.ffn_up_exps.weight               IQ2_XXSx40,Q4_Kx1                    2.72 | IQ2_XXSx24,IQ2_Sx8,IQ2_XSx8,Q4_Kx1   2.91
+token_embd.weight                      Q2_Kx1                               0.16 | IQ4_NLx1                             0.27
+blk.N.ssm_out.weight                   IQ2_XXSx30                           0.06 | Q6_Kx30                              0.19
+blk.N.attn_q.weight                    IQ2_XXSx10,Q4_Kx1                    0.05 | Q6_Kx10,Q4_Kx1                       0.14
+blk.N.hc_attn_down_inject.weight       IQ2_XXSx40,Q4_Kx1                    0.02 | Q8_0x40,Q4_Kx1                       0.09
+blk.N.hc_ffn_down_inject.weight        IQ2_XXSx39,Q2_Kx1,Q4_Kx1             0.02 | Q8_0x40,Q4_Kx1                       0.09
+blk.N.attn_output.weight               IQ2_XXSx10,Q4_Kx1                    0.02 | Q6_Kx10,Q4_Kx1                       0.07
+blk.N.hc_attn_up.weight                IQ2_XXSx40,Q4_Kx1                    0.02 | Q4_Kx41                              0.05
+blk.N.hc_ffn_up.weight                 IQ2_XXSx40,Q4_Kx1                    0.02 | Q4_Kx41                              0.05
+blk.N.ffn_down_shexp.weight            IQ2_XXSx38,Q2_Kx2,Q4_Kx1             0.01 | Q8_0x40,Q4_Kx1                       0.04
+blk.N.ffn_gate_shexp.weight            IQ2_XXSx40,Q4_Kx1                    0.01 | Q8_0x40,Q4_Kx1                       0.04
+blk.N.ffn_up_shexp.weight              IQ2_XXSx40,Q4_Kx1                    0.01 | Q8_0x40,Q4_Kx1                       0.04
+blk.N.ple_key.weight                   IQ2_XXSx1                            0.00 | BF16x1                               0.03
+blk.N.attn_k.weight                    IQ2_XXSx10,Q4_Kx1                    0.00 | Q6_Kx10,Q4_Kx1                       0.01
+blk.N.attn_v.weight                    Q4_Kx11                              0.01 | Q6_Kx10,Q4_Kx1                       0.01
+blk.N.ple_value.weight                 IQ2_XXSx1                            0.00 | BF16x1                               0.01
+blk.N.ssm_beta_alpha.weight            IQ2_XXSx30                           0.00 | Q8_0x30                              0.00
+output_hc_down.weight                  Q4_Kx1                               0.00 | Q8_0x1                               0.00
+output_hc_up.weight                    Q4_Kx1                               0.00 | Q8_0x1                               0.00
+total GiB 20.19 21.78
