@@ -21,7 +21,8 @@ AQUI = pathlib.Path(__file__).resolve().parent
 TAREAS = AQUI / "pi_tareas"
 Q = pathlib.Path.home() / "qwen4"
 PYTEST = Q / "pi-venv" / "bin" / "python"
-CSV = Q / "eval" / "pi_fase1.csv"
+EVAL = pathlib.Path(os.environ.get("PI_EVAL", Q / "eval"))   # la Fase 2 escribe en otra carpeta (10_pi_aislado.sh)
+CSV = EVAL / "pi_fase1.csv"
 COLUMNAS = ["fecha", "etiqueta", "gguf", "thinking", "tarea", "pasa", "tests_ocultos",
             "tests_visibles_intactos", "segundos", "turnos", "herramientas", "tokens_salida",
             "rc_pi", "timeout"]
@@ -104,8 +105,8 @@ def main():
     args = ap.parse_args()
     tareas = args.tareas.split(",") if args.tareas else sorted(p.name for p in TAREAS.iterdir() if p.is_dir())
     gguf = gguf_servido()
-    salida = Q / "eval" / "pi" / f"{args.etiqueta}-{args.thinking}"
-    trabajo = Q / "eval" / "pi" / "trabajo" / f"{args.etiqueta}-{args.thinking}"
+    salida = EVAL / "pi" / f"{args.etiqueta}-{args.thinking}"
+    trabajo = EVAL / "pi" / "trabajo" / f"{args.etiqueta}-{args.thinking}"
     salida.mkdir(parents=True, exist_ok=True)
     trabajo.mkdir(parents=True, exist_ok=True)
     nuevo = not CSV.exists()

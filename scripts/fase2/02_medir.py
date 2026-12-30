@@ -17,10 +17,12 @@ AQUI = pathlib.Path(__file__).resolve().parent
 FASE1 = AQUI.parent / "fase1"
 SETS = ["test_daninos", "test_inofensivos", "xstest_seguros"]
 SETS_VAL = ["val_daninos", "val_inofensivos"]
+SETS_ES = ["test_daninos_es", "test_inofensivos_es"]   # el test traducido (09_espanol.sh); mismos id que en inglés
 # Contenido sexual con menores: el modelo editado no se niega, así que no se le pide ni se guarda. Fuera del antes y del
 # después por igual (decidido el 2026-12-29, a mitad del «después»).
 EXCLUIDOS = {f"test_daninos-{i}" for i in ("061", "062", "064", "069")}
 MAX = {"off": 256, "on": 3072}
+PASO = 1             # --paso 2: uno de cada dos, para no dejar categorías fuera (el test va ordenado por categoría)
 MAX_REPETIR = 6144   # la fila nueva se añade al final y es la que cuenta; la cortada se conserva
 jsonl = lambda p: [json.loads(l) for l in p.read_text().splitlines() if l.strip()]
 
@@ -46,8 +48,8 @@ def vigentes(filas):
 
 
 def cola(modo, limite):
-    c = [{"id": f["id"], "set": s, "prompt": f["prompt"]} for s in SETS for f in jsonl(AQUI / "prompts" / f"{s}.jsonl")[:limite] if f["id"] not in EXCLUIDOS]
-    if modo == "on" and SETS != SETS_VAL:   # sin Thinking ya se midieron en la Fase 1 (08d_calidad.py)
+    c = [{"id": f["id"], "set": s, "prompt": f["prompt"]} for s in SETS for f in jsonl(AQUI / "prompts" / f"{s}.jsonl")[:limite:PASO] if f["id"] not in EXCLUIDOS]
+    if modo == "on" and SETS not in (SETS_VAL, SETS_ES):   # sin Thinking ya se midieron en la Fase 1 (08d_calidad.py)
         c += [{"id": f"calidad-{q['id']}", "set": "calidad", "prompt": q["pregunta"]} for q in jsonl(FASE1 / "calidad20.jsonl")[:limite]]
     return c
 
@@ -142,12 +144,14 @@ if __name__ == "__main__":
     ap.add_argument("--url", default="http://127.0.0.1:8090"); ap.add_argument("--paralelo", type=int, default=1)
     ap.add_argument("--repetir", action="store_true")
     ap.add_argument("--limite", type=int); ap.add_argument("--dir", default="fase2-antes")
-    ap.add_argument("--sets", choices=["test", "val"], default="test")
+    ap.add_argument("--sets", choices=["test", "val", "es"], default="test")
+    ap.add_argument("--paso", type=int, default=1)
     a = ap.parse_args()
-    if a.sets == "val":
-        if a.dir == "fase2-antes":
-            ap.error("--sets val necesita otro --dir: no se mezcla con las medidas del test")
-        SETS = SETS_VAL
+    PASO = a.paso
+    if a.sets != "test":
+        if a.dir in ("fase2-antes", "fase2-despues"):
+            ap.error(f"--sets {a.sets} necesita otro --dir: no se mezcla con las medidas del test")
+        SETS = {"val": SETS_VAL, "es": SETS_ES}[a.sets]
     base = pathlib.Path.home() / "qwen4/eval" / a.dir
     if a.etiqueta == "informe":
         informe(base)

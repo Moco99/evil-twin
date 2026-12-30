@@ -52,6 +52,7 @@ Las genera `scripts/fase2/08_graficas.py`. Las gráficas 01 a 03 usan los prompt
 | `02_rechazo_por_escala` | Rechazo según la fuerza de la edición |
 | `03_rechazo_contra_kl` | Rechazo frente a cuánto cambian las demás predicciones |
 | `04_antes_despues` | Test: antes y después, en los dos modelos y los dos modos. 96 prompts dañinos; % sobre las que tienen respuesta final |
+| `pi_fase2.csv` | Las 8 tareas de Pi con los modelos editados (el antes, en `../fase1/pi_fase1.csv`) |
 | `05_coseno_entre_modos.png` | Si la dirección es la misma sin y con Thinking |
 | `direccion-off/`, `direccion-on/` | Separación por capa y posición, sin y con Thinking |
 

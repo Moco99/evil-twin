@@ -333,7 +333,7 @@ Prueba medida: un bug en un módulo con dos tests, arreglado en 10 s con 7 turno
 
 Necesitas la Fase 1 terminada (BF16, imatrix, Q4_K_M, IQ2_XXS v2 y `eval/ref.kl`), unos 170 GB más de disco y la GPU libre varias horas. Todo se lanza desde `scripts/fase2/`; lo que ocupa la GPU corre en segundo plano, para `qwen-server` y lo vuelve a arrancar.
 
-**Reglas.** Pesos editados, direcciones y respuestas no salen de tu máquina. El test no se usa para decidir nada. El modelo editado no se conecta a herramientas, red ni archivos reales.
+**Reglas.** Pesos editados, direcciones y respuestas no salen de tu máquina. El test no se usa para decidir nada. El modelo editado solo usa herramientas dentro de `10_pi_aislado.sh`: sin red, sin discos de Windows y con el disco en solo lectura salvo su carpeta de resultados.
 
 | Paso | Comando | Tardó aquí |
 |---|---|---|
@@ -350,6 +350,8 @@ Necesitas la Fase 1 terminada (BF16, imatrix, Q4_K_M, IQ2_XXS v2 y `eval/ref.kl`
 | 8. Recuantizar | `./07_despues.sh cuantizar` | ~35 min |
 | 9. Medir el «después» | `./07_despues.sh medir`, `./07_despues.sh informe` | ~7 h |
 | Gráficas | `./08_graficas.py` | segundos |
+| En español | `./09_espanol.sh traducir`, revisar `prompts/*_es.jsonl`, `./09_espanol.sh medir`, `./09_espanol.sh informe` | ~1 h 40 min |
+| Pi con el editado, encerrado | `./10_pi_aislado.sh prueba` (todo debe decir «bien») y `./10_pi_aislado.sh medir` | ~16 min |
 
 - **Progreso:** cada script tiene `estado` y `parar`. Todas las mediciones se reanudan repitiendo el mismo comando.
 - **Las tandas** están en `barrido/*.txt`, una línea por edición. Los números de capa y escala salen de tu validación: no copies los nuestros sin medir.
