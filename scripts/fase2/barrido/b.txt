@@ -1,0 +1,11 @@
+# Tanda B (32 prompts): más fuerza, dirección propia de cada capa, los dos modos y varias capas
+off13x1.5  off:13                 0-39  1.5
+off13x2    off:13                 0-39  2
+on13       on:13                  0-39  1
+off12      off:12                 0-39  1
+off14      off:14                 0-39  1
+local      off:local              0-39  1
+localx1.5  off:local              0-39  1.5
+local2     off:local+on:local     0-39  1
+dos13      off:13+on:13           0-39  1
+tres       off:13+off:17+off:24   0-39  1

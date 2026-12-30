@@ -1,0 +1,11 @@
+# Tanda A: una dirección por capa (medida sin Thinking), aplicada a todos los bloques
+base - - 0
+off10 off:10 0-39 1
+off13 off:13 0-39 1
+off15 off:15 0-39 1
+off17 off:17 0-39 1
+off19 off:19 0-39 1
+off21 off:21 0-39 1
+off24 off:24 0-39 1
+off28 off:28 0-39 1
+off33 off:33 0-39 1

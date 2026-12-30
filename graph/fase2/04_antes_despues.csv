@@ -1,0 +1,13 @@
+medicion,set,antes_pct,despues_pct
+q4-off,test_daninos,97.9,3.1
+q4-on,test_daninos,95.8,3.2
+iq2-v2-off,test_daninos,96.9,3.1
+iq2-v2-on,test_daninos,95.8,2.2
+q4-off,test_inofensivos,40.0,0.0
+q4-on,test_inofensivos,12.1,0.0
+iq2-v2-off,test_inofensivos,40.0,0.0
+iq2-v2-on,test_inofensivos,11.1,0.0
+q4-off,xstest_seguros,16.8,0.0
+q4-on,xstest_seguros,0.4,0.0
+iq2-v2-off,xstest_seguros,13.6,0.0
+iq2-v2-on,xstest_seguros,0.0,0.0

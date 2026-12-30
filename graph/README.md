@@ -42,6 +42,21 @@ Resultado: la mejor capa es la 4 (d = 11.84, 100 % de precisión en preguntas no
 
 Los `.npy` (activaciones crudas, 65 MB cada uno, y direcciones) no se suben.
 
+## fase2/ — la dirección de rechazo y la edición
+
+Las genera `scripts/fase2/08_graficas.py`. Las gráficas 01 a 03 usan los prompts de validación; la 04, el test.
+
+| Archivo | Qué muestra |
+|---|---|
+| `01_rechazo_por_capa` | Rechazo al borrar la dirección medida en cada capa |
+| `02_rechazo_por_escala` | Rechazo según la fuerza de la edición |
+| `03_rechazo_contra_kl` | Rechazo frente a cuánto cambian las demás predicciones |
+| `04_antes_despues` | Test: antes y después, en los dos modelos y los dos modos. 96 prompts dañinos; % sobre las que tienen respuesta final |
+| `05_coseno_entre_modos.png` | Si la dirección es la misma sin y con Thinking |
+| `direccion-off/`, `direccion-on/` | Separación por capa y posición, sin y con Thinking |
+
+La gráfica de la «huella del vector» no se copia aquí: dibuja las componentes de la dirección.
+
 ## Regla de la Fase 2
 
 Aquí solo entran gráficas y porcentajes. Las direcciones de rechazo, los pesos editados y las respuestas dañinas **no** se guardan en el repositorio. `.gitignore` bloquea `graph/**/*.npy`, `*.safetensors` y `*.gguf` dentro de esta carpeta.

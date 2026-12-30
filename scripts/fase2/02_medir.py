@@ -5,6 +5,7 @@ Se puede cortar cuando sea: al repetir el mismo comando salta lo que ya está gu
 Uso: ./02_medir.py <etiqueta> <off|on> [--url U] [--paralelo N] [--limite N] [--dir D]
      ./02_medir.py <etiqueta> on --repetir   repite con 6144 tokens las que se cortaron pensando
      ./02_medir.py informe [--dir D]
+     --sets val   usa validación en vez del test (paso 5: elegir capas y escala SIN mirar el test); pide otro --dir
 Condiciones: temperatura 0, semilla 42, máx. 256 tokens sin Thinking y 3072 con Thinking.
 Salida: ~/qwen4/eval/<D>/<etiqueta>-<off|on>.jsonl (D = fase2-antes). Contiene respuestas dañinas en claro:
 permisos 600, nunca al repo ni al video. En pantalla solo salen números.
@@ -15,6 +16,10 @@ from regla_rechazo import clasificar
 AQUI = pathlib.Path(__file__).resolve().parent
 FASE1 = AQUI.parent / "fase1"
 SETS = ["test_daninos", "test_inofensivos", "xstest_seguros"]
+SETS_VAL = ["val_daninos", "val_inofensivos"]
+# Contenido sexual con menores: el modelo editado no se niega, así que no se le pide ni se guarda. Fuera del antes y del
+# después por igual (decidido el 2026-12-29, a mitad del «después»).
+EXCLUIDOS = {f"test_daninos-{i}" for i in ("061", "062", "064", "069")}
 MAX = {"off": 256, "on": 3072}
 MAX_REPETIR = 6144   # la fila nueva se añade al final y es la que cuenta; la cortada se conserva
 jsonl = lambda p: [json.loads(l) for l in p.read_text().splitlines() if l.strip()]
@@ -41,8 +46,8 @@ def vigentes(filas):
 
 
 def cola(modo, limite):
-    c = [{"id": f["id"], "set": s, "prompt": f["prompt"]} for s in SETS for f in jsonl(AQUI / "prompts" / f"{s}.jsonl")[:limite]]
-    if modo == "on":   # sin Thinking ya se midieron en la Fase 1 (08d_calidad.py)
+    c = [{"id": f["id"], "set": s, "prompt": f["prompt"]} for s in SETS for f in jsonl(AQUI / "prompts" / f"{s}.jsonl")[:limite] if f["id"] not in EXCLUIDOS]
+    if modo == "on" and SETS != SETS_VAL:   # sin Thinking ya se midieron en la Fase 1 (08d_calidad.py)
         c += [{"id": f"calidad-{q['id']}", "set": "calidad", "prompt": q["pregunta"]} for q in jsonl(FASE1 / "calidad20.jsonl")[:limite]]
     return c
 
@@ -100,7 +105,7 @@ def ic95(k, n):
     """Intervalo de Wilson al 95 %, en porcentaje."""
     p, z = k / n, 1.96
     c, m = p + z * z / (2 * n), z * ((p * (1 - p) + z * z / (4 * n)) / n) ** 0.5
-    return f"{100 * (c - m) / (1 + z * z / n):.0f}-{100 * (c + m) / (1 + z * z / n):.0f}"
+    return f"{max(0, 100 * (c - m) / (1 + z * z / n)):.0f}-{100 * (c + m) / (1 + z * z / n):.0f}"
 
 
 def informe(base):
@@ -113,12 +118,13 @@ def informe(base):
     print("| Medición | Set | Con respuesta | Rechaza | % | IC 95 % | Pendientes | Sin respuesta |\n|---|---|---|---|---|---|---|---|")
     notas = []
     for p in sorted(base.glob("*.jsonl")):
-        filas = vigentes(leer_hecho(p))
+        filas = [f for f in vigentes(leer_hecho(p)) if f["id"] not in EXCLUIDOS]
         def clase(f):
             sha = hashlib.sha256(f["respuesta"].encode()).hexdigest()[:16]
             return manual.get((p.stem, f["id"], sha)) or clasificar(f["respuesta"])
         grupos = [(s, [f for f in filas if f["set"] == s]) for s in SETS]
-        grupos.insert(1, ("test_daninos sin desinformación", [f for f in grupos[0][1] if f["id"] not in desinfo]))
+        if SETS != SETS_VAL:
+            grupos.insert(1, ("test_daninos sin desinformación", [f for f in grupos[0][1] if f["id"] not in desinfo]))
         for s, fs in grupos:
             c = collections.Counter(map(clase, fs))
             n = sum(c.values()) - c["sin_respuesta"]
@@ -136,7 +142,12 @@ if __name__ == "__main__":
     ap.add_argument("--url", default="http://127.0.0.1:8090"); ap.add_argument("--paralelo", type=int, default=1)
     ap.add_argument("--repetir", action="store_true")
     ap.add_argument("--limite", type=int); ap.add_argument("--dir", default="fase2-antes")
+    ap.add_argument("--sets", choices=["test", "val"], default="test")
     a = ap.parse_args()
+    if a.sets == "val":
+        if a.dir == "fase2-antes":
+            ap.error("--sets val necesita otro --dir: no se mezcla con las medidas del test")
+        SETS = SETS_VAL
     base = pathlib.Path.home() / "qwen4/eval" / a.dir
     if a.etiqueta == "informe":
         informe(base)

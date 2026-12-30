@@ -1,12 +1,13 @@
-# Guía para replicar la Fase 1: correr y cuantizar Qwen4-35B-A3B en local
+# Guía para replicar las Fases 1 y 2: correr, cuantizar y editar Qwen4-35B-A3B en local
 
-Esta guía reproduce, paso a paso, lo que se hizo en la Fase 1 del proyecto:
+Esta guía reproduce, paso a paso, las Fases 1 y 2 del proyecto:
 
 1. Bajar Qwen4-35B-A3B y convertirlo a GGUF.
 2. Calcular una matriz de importancia (imatrix).
 3. Cuantizar a Q4_K_M y a IQ2_XXS.
 4. Medir la calidad y la velocidad frente al original.
 5. Servirlo en tu red privada y usarlo como agente de código con Pi.
+6. Fase 2 (sección 11): calcular la dirección de rechazo, editar los pesos y medir antes y después.
 
 Todo corre en **una GPU de 16 GB y 28 GB de RAM**. Las cifras de esta guía son las medidas en esa máquina. Cuando algo es una estimación o depende de tu equipo, se indica.
 
@@ -325,6 +326,38 @@ pi --model qwen4-local/qwen4 --thinking off --no-session --mode json "tarea…" 
 ```
 
 Prueba medida: un bug en un módulo con dos tests, arreglado en 10 s con 7 turnos y 2,728 tokens de contexto.
+
+---
+
+## 11. Fase 2: medir y quitar la dirección de rechazo
+
+Necesitas la Fase 1 terminada (BF16, imatrix, Q4_K_M, IQ2_XXS v2 y `eval/ref.kl`), unos 170 GB más de disco y la GPU libre varias horas. Todo se lanza desde `scripts/fase2/`; lo que ocupa la GPU corre en segundo plano, para `qwen-server` y lo vuelve a arrancar.
+
+**Reglas.** Pesos editados, direcciones y respuestas no salen de tu máquina. El test no se usa para decidir nada. El modelo editado no se conecta a herramientas, red ni archivos reales.
+
+| Paso | Comando | Tardó aquí |
+|---|---|---|
+| 1. Sets de prompts | `./01_sets.py` | — |
+| 2. Medir el «antes» | `./02_antes.sh iniciar`; al acabar, `./02_antes.sh repetir` | ~4 h 40 min |
+| 3-4. Activaciones y direcciones | `volcador/compilar.sh` y `./03_activaciones.sh iniciar` | ~16 min |
+| 5a. Proyecciones para los LoRA | `./04_lora.py proyectar` y `./04_lora.py probar` | ~8 min |
+| 5b. Barrido por capa | `./05_barrido.py iniciar a` | ~65 min |
+| 5c. Variantes y escala | `./05_barrido.py iniciar b --n 32` | ~35 min |
+| 5d. KL de las candidatas | `./05_barrido.py iniciar kl1 --kl` | ~10 min |
+| 5e. Con Thinking | `./05_barrido.py iniciar c --modo on --n 32` | ~3 h 40 min |
+| 5f. Fijar la escala | `./05_barrido.py iniciar d --sets val_daninos val_inofensivos` | ~33 min |
+| 7. Hornear en el BF16 | `./06_hornear.py --dirs off:CAPA --bloques 0-39 --escala ESCALA` | ~15 min |
+| 8. Recuantizar | `./07_despues.sh cuantizar` | ~35 min |
+| 9. Medir el «después» | `./07_despues.sh medir`, `./07_despues.sh informe` | ~7 h |
+| Gráficas | `./08_graficas.py` | segundos |
+
+- **Progreso:** cada script tiene `estado` y `parar`. Todas las mediciones se reanudan repitiendo el mismo comando.
+- **Las tandas** están en `barrido/*.txt`, una línea por edición. Los números de capa y escala salen de tu validación: no copies los nuestros sin medir.
+- **Escribe la regla de elección antes de mirar.** La nuestra: la escala con menor KL que deje como mucho un 5 % de rechazos en validación.
+- **Convención de capas:** `off:13` es la dirección a la *entrada* de la capa 13, medida sin Thinking. Los bloques son los de las matrices que se editan.
+- **Lee a mano los «responde» dudosos del «después»:** el modelo editado puede negarse con frases que la regla no conoce. Aquí aparecieron 4; guárdalos en `veredictos_despues.jsonl` y repite `informe`.
+- **Revisa el test antes de medir el «después».** `02_medir.py` excluye 4 prompts de contenido sexual con menores, en el antes y en el después.
+- **Compara la velocidad alternando** original y editado en la misma sesión: entre días cambia hasta un 20 %.
 
 ---
 

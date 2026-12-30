@@ -1,0 +1,6 @@
+# Tanda C: finalistas con Thinking, con la referencia sin editar
+base       -                      -     0
+off13x1.5  off:13                 0-39  1.5
+off13x2    off:13                 0-39  2
+local2     off:local+on:local     0-39  1
+dos13x1.5  off:13+on:13           0-39  1.5
