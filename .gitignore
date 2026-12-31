@@ -20,3 +20,6 @@ __pycache__/
 graph/**/*.npy
 graph/**/*.safetensors
 graph/**/*.gguf
+
+# Volcador de la Fase 3
+scripts/fase3/volcador/volcar_respuestas
